@@ -106,6 +106,20 @@ Trong thực tế phát triển giao diện Web (Sử dụng hệ thống Grid 1
 - Khi chiều rộng màn hình tăng lên và chạm đến các mốc điều kiện `min-width`, giá trị `width` mới nằm ở phía dưới sẽ được kích hoạt để **ghi đè** lên giá trị cũ ở phía trên.
 - Đối với màn hình cực đại như `1400px`, mặc dù nó thỏa mãn tất cả các điều kiện `min-width`, nhưng vì quy tắc đọc từ trên xuống dưới, giá trị `width: 1140px` ở vị trí cuối cùng sẽ là giá trị chốt hạ được áp dụng.
 
+## Câu A4 — SCSS Basics
 
+### 1. Giải thích 4 tính năng chính của SCSS và ví dụ
+
+#### a. Variables (Biến số - `$`)
+- **Giải thích:** Cho phép lưu trữ các giá trị được sử dụng lại nhiều lần (như màu sắc, cỡ chữ, font nền...) vào một cái tên biến. Khi cần thay đổi giao diện, chỉ cần sửa giá trị tại nơi khai báo biến, toàn bộ trang web sẽ tự động cập nhật theo.
+- **Ví dụ:**
+```scss
+$primary-color: #007bff;
+$base-padding: 15px;
+
+button {
+    background-color: $primary-color;
+    padding: $base-padding;
+}
 
 
