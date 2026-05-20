@@ -386,3 +386,10 @@ footer {
         top: 20px;
     }
 }
+---
+
+### 3. Minh chứng sơ đồ thiết kế chiến lược (Wireframe)
+Để phục vụ quá trình hiện thực hóa giao diện, các bản phác thảo cấu trúc bố cục (Wireframe) trực quan cho 3 màn hình đã được lưu trữ trong thư mục dự án:
+- `screenshots/b1_mobile.jpg` (Sơ đồ bố cục thiết bị di động)
+- `screenshots/b1_tablet.jpg` (Sơ đồ bố cục máy tính bảng)
+- `screenshots/b1_desktop.jpg` (Sơ đồ bố cục máy tính để bàn)
