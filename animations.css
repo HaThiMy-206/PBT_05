@@ -1,0 +1,169 @@
+/* ==========================================================================
+   CẤU HÌNH GIAO DIỆN CƠ BẢN
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f2f5;
+    color: #333;
+    padding: 40px 20px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.demo-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+}
+
+/* ==========================================================================
+   4. LOADING SPINNER EFFECT (Hiệu ứng vòng xoay tải trang)
+   ========================================================================== */
+.spinner-container {
+    margin: 30px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.loading-spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid #e0e0e0;
+    border-top: 5px solid #3498db; /* Tạo mốc màu xanh để quay */
+    border-radius: 50%; /* Biến khối vuông thành hình tròn */
+    /* Áp dụng keyframes quay vô tận */
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ==========================================================================
+   5. FADE-IN ANIMATION (Hiệu ứng xuất hiện mượt mà khi load/scroll)
+   ========================================================================== */
+.title-fade {
+    animation: fadeIn 1s ease-out forwards;
+}
+
+.card-fade {
+    animation: fadeIn 1.2s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+        transform: translateY(20px); /* Đẩy nhẹ từ dưới lên */
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0); /* Trở về vị trí chuẩn */
+    }
+}
+
+/* ==========================================================================
+   1. CARD HOVER EFFECT (Hiệu ứng bay lên và đổ bóng cho Card)
+   ========================================================================== */
+.product-card {
+    background-color: #fff;
+    width: 320px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    /* Định nghĩa transition mượt mà theo yêu cầu đề bài */
+    transition: all 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-8px); /* Bay lên 8px */
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15); /* Đổ bóng đậm hơn */
+}
+
+/* ==========================================================================
+   3. IMAGE ZOOM EFFECT (Hiệu ứng phóng to ảnh nhưng không tràn viền)
+   ========================================================================== */
+.img-container {
+    width: 100%;
+    height: 220px;
+    overflow: hidden; /* Xén bớt phần thừa khi ảnh phóng to */
+    background-color: #eee;
+}
+
+.img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Cài đặt transition cho ảnh để lúc hover nó phóng to từ từ */
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover .img-container img {
+    transform: scale(1.1); /* Phóng to ảnh lên 10% */
+}
+
+/* Các thành phần text bên trong card */
+.card-info {
+    padding: 20px;
+    text-align: left;
+}
+
+.card-info h3 {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+
+.card-info .desc {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 15px;
+    line-height: 1.4;
+}
+
+.card-info .price {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #e74c3c;
+    margin-bottom: 15px;
+}
+
+/* ==========================================================================
+   2. BUTTON HOVER EFFECT (Hiệu ứng đổi màu + scale nhẹ nút bấm)
+   ========================================================================== */
+.btn-buy {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    width: 100%;
+    padding: 12px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    /* Hiệu ứng chuyển đổi mượt mà */
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-buy:hover {
+    background-color: #2980b9; /* Đổi background màu đậm hơn */
+    color: #fff3cd; /* Đổi màu chữ nhẹ nhàng */
+    transform: scale(1.05); /* Phóng to nhẹ nút bấm lên 5% */
+}
