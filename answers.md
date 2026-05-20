@@ -219,3 +219,170 @@ Các hình ảnh phân tích giao diện và Media Queries tìm thấy từ DevT
 - `screenshots/media_1.jpg` (Minh chứng luật Media Query 1)
 - `screenshots/media_2.jpg` (Minh chứng luật Media Query 2)
 
+## Câu C2 — Thiết kế Responsive Strategy (Trang Đặt bàn Nhà hàng)
+
+---
+
+### 1. Sơ đồ bố cục Wireframe dạng văn bản (Layout Flow)
+
+#### a. Giao diện Mobile (Màn hình dọc dưới 576px)
+- **Chiến lược:** Hiển thị 1 cột duy nhất (`Single-column layout`). Đơn giản hóa giao diện, ưu tiên hành động đặt bàn nhanh.
+- **Bố cục từ trên xuống dưới:**
+  1. `[Header]`: Logo nằm trên, Số điện thoại đặt bàn nằm dưới (hoặc icon gọi điện).
+  2. `[Hero Image]`: Thu nhỏ chiều cao, ẩn bớt các câu chữ dài dòng, chỉ giữ lại nút "Đặt bàn ngay" (ấn nhảy xuống Form).
+  3. `[Grid 6 ảnh món ăn]`: Chuyển thành **lưới 2 cột x 3 hàng** (ảnh đủ to để kích thích vị giác, không xếp 1 cột vì quá dài).
+  4. `[Form đặt bàn]`: Chiếm trọn `width: 100%`, các ô nhập liệu (ngày, giờ, số người) xếp chồng thành các dòng dọc để dễ chạm bấm.
+  5. `[Bản đồ Google Maps]`: Chiếm trọn `width: 100%`, đặt ngay dưới Form để tiện dò đường sau khi đặt bàn thành công.
+  6. `[Footer]`: Thông tin bản quyền, mạng xã hội xếp dọc căn giữa.
+- **Phần tử bị ẩn trên Mobile:** Ẩn bớt ảnh nền trang trí phụ rườm rà, ẩn đoạn văn giới thiệu dài dòng trong Hero để người dùng tập trung vào Menu và Form.
+
+#### b. Giao diện Tablet (Màn hình từ 768px trở lên)
+- **Chiến lược:** Mở rộng không gian ngang, tối ưu các khối nội dung theo dạng lưới song song.
+- **Bố cục từ trên xuống dưới:**
+  1. `[Header]`: Logo ở bên trái, Số điện thoại đẩy sang góc phải trên cùng một hàng.
+  2. `[Hero Image]`: Hiển thị rộng hơn, có thêm tiêu đề giới thiệu nhà hàng.
+  3. `[Grid 6 ảnh món ăn]`: Chuyển thành **lưới 3 cột x 2 hàng** cân đối.
+  4. `[Form đặt bàn & Bản đồ]`: Chia đôi không gian nằm song song nhau thành **2 cột** (`Form chiếm 1 cột trái` - `Bản đồ chiếm 1 cột phải`), giúp thu ngắn chiều dài trang web.
+  5. `[Footer]`: Chia làm 2-3 cột dàn ngang.
+
+#### c. Giao diện Desktop (Màn hình từ 1200px trở lên)
+- **Chiến lược:** Áp dụng hệ thống lưới đa cột nâng cao, có dải bao ngoài (`Container`) cố định để giao diện không bị vỡ.
+- **Bố cục chi tiết:**
+  1. `[Header]`: Thanh Menu trải rộng sát rìa, Logo trái, Hotline phải.
+  2. `[Hero Image]`: Hiển thị kích thước cực đại (Full-screen width background).
+  3. `[Main Content Layout]`: Chia làm **2 phần chính (Layout có Sidebar)**:
+     - **Cột chính (Main Content - Chiếm 75% chiều rộng):** Hiển thị `Grid 6 ảnh món ăn` dạng **6 cột x 1 hàng** (hoặc 3 cột x 2 hàng cỡ lớn) và `Bản đồ Google Maps` cỡ lớn ở dưới.
+     - **Cột bên cạnh (Sidebar - Chiếm 25% chiều rộng):** Biến `Form đặt bàn` thành một khối nổi bật (Sticky Sidebar) chạy dọc cố định bên cạnh. Người dùng cuộn xem món ăn đến đâu cũng nhìn thấy Form đặt bàn ở đó để sẵn sàng click.
+  4. `[Footer]`: Dàn ngang đầy đủ thông tin thành 4 cột sạch đẹp.
+
+---
+
+### 2. Bộ khung mã CSS Skeleton (Dựa trên Grid + Media Queries Mobile-First)
+
+Dưới đây là đoạn mã CSS cấu trúc khung xương hoàn chỉnh cho dự án, sử dụng kỹ thuật CSS Grid và tuân thủ chặt chẽ tư duy Mobile-First:
+
+```css
+/* ==========================================================================
+   1. MẶC ĐỊNH CHO MOBILE (Kích thước dưới 768px)
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+}
+
+/* Header 1 cột trên mobile */
+header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 15px;
+    background: #f8f9fa;
+}
+
+/* Hero image */
+.hero {
+    width: 100%;
+    height: 300px;
+    background: #ccc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Khu vực chính chứa content và sidebar */
+.main-wrapper {
+    display: grid;
+    grid-template-columns: 1fr; /* Mobile chỉ có 1 cột dọc */
+    gap: 20px;
+    padding: 15px;
+}
+
+/* Lưới ảnh món ăn: 2 cột trên Mobile */
+.food-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+.food-item {
+    background: #eee;
+    height: 150px;
+}
+
+/* Khối đặt bàn và bản đồ xếp dọc trên mobile */
+.booking-section {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+.booking-form { background: #fff3cd; padding: 20px; }
+.google-map { background: #d1ecf1; height: 250px; }
+
+/* Footer */
+footer {
+    padding: 20px;
+    background: #343a40;
+    color: #fff;
+    text-align: center;
+}
+
+/* ==========================================================================
+   2. CẤU HÌNH CHO TABLET (Từ mốc 768px trở lên)
+   ========================================================================== */
+@media (min-width: 768px) {
+    header {
+        flex-direction: row; /* Đẩy Logo và Hotline sang 2 bên */
+        justify-content: space-between;
+        padding: 20px 50px;
+    }
+
+    .hero {
+        height: 400px;
+    }
+
+    /* Lưới ảnh món ăn chuyển thành 3 cột */
+    .food-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* Form đặt bàn và Bản đồ nằm song song nhau (2 cột) */
+    .booking-section {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* ==========================================================================
+   3. CẤU HÌNH CHO DESKTOP (Từ mốc 1200px trở lên)
+   ========================================================================== */
+@media (min-width: 1200px) {
+    /* Giới hạn độ rộng tối đa của nội dung để không bị vỡ hình trên màn hình lớn */
+    .container {
+        max-width: 1140px;
+        margin: 0 auto;
+    }
+
+    /* Lưới ảnh món ăn dàn ngang thành 6 cột */
+    .food-grid {
+        grid-template-columns: repeat(6, 1fr);
+    }
+
+    /* Kích hoạt cấu trúc MAIN CONTENT + SIDEBAR */
+    .main-wrapper {
+        grid-template-columns: 3fr 1fr; /* Cột chính chiếm 75%, Sidebar chứa Form chiếm 25% */
+    }
+
+    /* Đẩy Bản đồ Maps vào trong khối chính nằm dưới lưới ảnh */
+    .booking-section {
+        grid-template-columns: 1fr; /* Trả về 1 cột dọc bên trong phân vùng của nó */
+    }
+    
+    /* Biến Form đặt bàn ở Sidebar thành khối cố định khi cuộn trang (Sticky) */
+    .booking-form {
+        position: sticky;
+        top: 20px;
+    }
+}
