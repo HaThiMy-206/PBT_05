@@ -86,7 +86,25 @@ Trong thực tế phát triển giao diện Web (Sử dụng hệ thống Grid 1
 - **Trên màn hình Máy tính bảng (md):** Hiển thị **3 cột** sản phẩm trên một hàng. Mỗi sản phẩm chiếm 4 cột của hệ thống (`col-md-4`). Giúp cân bằng không gian khi màn hình rộng ra, không bị kéo giãn ảnh quá mức.
 - **Trên màn hình Máy tính/Laptop (lg, xl trở lên):** Hiển thị **4 cột** sản phẩm trên một hàng. Mỗi sản phẩm chiếm 3 cột của hệ thống (`col-lg-3`). Đây là tỷ lệ vàng của các trang TMĐT lớn như Shopee, Lazada giúp hiển thị được nhiều sản phẩm nhất trên một màn hình mà không làm người dùng bị rối mắt.
 
+## Câu A3 — Media Queries
 
+### 1. Bảng xác định chiều rộng (width) của `.container` theo từng kích thước màn hình
+
+| Chiều rộng màn hình | `.container` width | Giải thích chi tiết dòng code được áp dụng |
+| :--- | :--- | :--- |
+| **375px** (iPhone SE) | **100%** | Nhỏ hơn `576px`, không kích hoạt Media Query nào $\rightarrow$ Nhận thuộc tính mặc định ở ngoài cùng: `width: 100%`. |
+| **600px** | **540px** | Lớn hơn `576px` nhưng nhỏ hơn `768px` $\rightarrow$ Kích hoạt `@media (min-width: 576px)` $\rightarrow$ Nhận `width: 540px`. |
+| **800px** | **720px** | Lớn hơn `768px` nhưng nhỏ hơn `992px` $\rightarrow$ Kích hoạt `@media (min-width: 768px)` $\rightarrow$ Nhận `width: 720px`. |
+| **1000px** | **960px** | Lớn hơn `992px` nhưng nhỏ hơn `1200px` $\rightarrow$ Kích hoạt `@media (min-width: 992px)` $\rightarrow$ Nhận `width: 960px`. |
+| **1400px** | **1140px** | Lớn hơn `1200px` $\rightarrow$ Kích hoạt Media Query cao nhất là `@media (min-width: 1200px)` $\rightarrow$ Nhận `width: 1140px`. |
+
+---
+
+### 2. Nguyên lý hoạt động của đoạn code CSS trên
+Đoạn CSS trên hoạt động theo nguyên lý **Kế thừa và Ghi đè (Cascading)** kết hợp với tư duy **Mobile-First**:
+- Trình duyệt sẽ đọc code từ trên xuống dưới. 
+- Khi chiều rộng màn hình tăng lên và chạm đến các mốc điều kiện `min-width`, giá trị `width` mới nằm ở phía dưới sẽ được kích hoạt để **ghi đè** lên giá trị cũ ở phía trên.
+- Đối với màn hình cực đại như `1400px`, mặc dù nó thỏa mãn tất cả các điều kiện `min-width`, nhưng vì quy tắc đọc từ trên xuống dưới, giá trị `width: 1140px` ở vị trí cuối cùng sẽ là giá trị chốt hạ được áp dụng.
 
 
 
