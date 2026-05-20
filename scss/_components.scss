@@ -1,0 +1,47 @@
+// Tái cấu trúc Card sản phẩm bằng kỹ thuật Nesting hình cây
+.product-card {
+    background-color: $color-white;
+    border-radius: 8px;
+    overflow: hidden;
+    @include card-shadow; // Gọi mixin đổ bóng
+
+    .img-container {
+        width: 100%;
+        overflow: hidden;
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+    }
+
+    .info {
+        padding: $spacing-md;
+
+        h4 {
+            margin-bottom: $spacing-sm;
+            font-size: 1.1rem;
+        }
+
+        .price {
+            color: $primary-color;
+            font-weight: bold;
+        }
+    }
+
+    // Sử dụng ký tự & cho bộ chọn Hover và class đặc biệt (Featured)
+    &:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+
+        .img-container img {
+            transform: scale(1.05);
+        }
+    }
+
+    &.featured {
+        border: 2px solid $primary-color;
+    }
+}

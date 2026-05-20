@@ -387,9 +387,15 @@ footer {
     }
 }
 ---
+```
 
-### 3. Minh chứng sơ đồ thiết kế chiến lược (Wireframe)
-Để phục vụ quá trình hiện thực hóa giao diện, các bản phác thảo cấu trúc bố cục (Wireframe) trực quan cho 3 màn hình đã được lưu trữ trong thư mục dự án:
+### 4. Minh chứng sơ đồ thiết kế chiến lược (Wireframe)
+Bài B1 
 - `screenshots/b1_mobile.jpg` (Sơ đồ bố cục thiết bị di động)
 - `screenshots/b1_tablet.jpg` (Sơ đồ bố cục máy tính bảng)
 - `screenshots/b1_desktop.jpg` (Sơ đồ bố cục máy tính để bàn)
+
+Bài B2 — CSS Transitions & Animations
+Các hình ảnh chụp minh chứng hiệu ứng chuyển động và vòng xoay tải trang:
+- `screenshots/b2_loading.jpg` (Minh chứng hiệu ứng Loading Spinner đang hoạt động)
+- `screenshots/b2_hover.jpg` (Minh chứng hiệu ứng Card Hover bay lên và Image Zoom phóng to)
