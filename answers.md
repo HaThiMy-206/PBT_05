@@ -64,6 +64,29 @@
     }
 }
 ```
+## Câu A2
+### 1. Hệ thống Breakpoints chuẩn (Theo tài liệu Bootstrap 5)
+Dưới đây là bảng phân định kích thước màn hình hệ thống Breakpoints chuẩn, thiết bị đại diện và cách thiết kế số cột tối ưu cho lưới sản phẩm (Product Grid):
+
+| Breakpoint | Kích thước pixel | Thiết bị đại diện | Thiết kế lưới sản phẩm (Product Grid) |
+| :--- | :--- | :--- | :--- |
+| **Extra Small (xs)** | `< 576px` | Điện thoại di động (màn hình đứng) | **1 cột** hoặc **2 cột nhỏ** (tránh bị chen chúc chữ) |
+| **Small (sm)** | `≥ 576px` | Điện thoại di động (màn hình nằm ngang) | **2 cột** (giao diện thoáng, vừa mắt) |
+| **Medium (md)** | `≥ 768px` | Máy tính bảng (iPad, Tablet màn hình đứng) | **3 cột** (tận dụng chiều rộng tăng thêm) |
+| **Large (lg)** | `≥ 992px` | Máy tính bảng nằm ngang, Laptop màn hình nhỏ | **4 cột** (bố cục chuẩn của thương mại điện tử) |
+| **Extra Large (xl)** | `≥ 1200px` | Màn hình máy tính để bàn (Desktop chuẩn) | **4 cột** hoặc **5 cột** (nếu sản phẩm ít chi tiết) |
+| **Extra Extra Large (xxl)** | `≥ 1400px` | Màn hình PC cỡ lớn, màn hình Tivi/Chuyên dụng | **6 cột** (trải rộng không gian, hiển thị nhiều hàng) |
+
+---
+
+### 2. Ví dụ thực tế về thiết kế số cột cho lưới sản phẩm
+Trong thực tế phát triển giao diện Web (Sử dụng hệ thống Grid 12 cột), để lưới sản phẩm co giãn mượt mà qua các kích thước trên, lập trình viên sẽ áp dụng phân chia cột như sau:
+
+- **Trên màn hình Điện thoại (xs, sm):** Hiển thị **2 cột** sản phẩm trên một hàng. Mỗi sản phẩm chiếm 6 cột của hệ thống (`col-6`). Layout này giúp ảnh sản phẩm đủ to để người dùng nhìn rõ chi tiết và dễ bấm bằng ngón cái.
+- **Trên màn hình Máy tính bảng (md):** Hiển thị **3 cột** sản phẩm trên một hàng. Mỗi sản phẩm chiếm 4 cột của hệ thống (`col-md-4`). Giúp cân bằng không gian khi màn hình rộng ra, không bị kéo giãn ảnh quá mức.
+- **Trên màn hình Máy tính/Laptop (lg, xl trở lên):** Hiển thị **4 cột** sản phẩm trên một hàng. Mỗi sản phẩm chiếm 3 cột của hệ thống (`col-lg-3`). Đây là tỷ lệ vàng của các trang TMĐT lớn như Shopee, Lazada giúp hiển thị được nhiều sản phẩm nhất trên một màn hình mà không làm người dùng bị rối mắt.
+
+
 
 
 
