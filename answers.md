@@ -113,7 +113,7 @@ Trong thực tế phát triển giao diện Web (Sử dụng hệ thống Grid 1
 #### a. Variables (Biến số - `$`)
 - **Giải thích:** Cho phép lưu trữ các giá trị được sử dụng lại nhiều lần (như màu sắc, cỡ chữ, font nền...) vào một cái tên biến. Khi cần thay đổi giao diện, chỉ cần sửa giá trị tại nơi khai báo biến, toàn bộ trang web sẽ tự động cập nhật theo.
 - **Ví dụ:**
-```scss
+```
 $primary-color: #007bff;
 $base-padding: 15px;
 
@@ -121,5 +121,101 @@ button {
     background-color: $primary-color;
     padding: $base-padding;
 }
+```
+#### b.Nesting (Viết CSS lồng nhau)
+Giải thích: Cho phép viết các bộ chọn CSS lồng vào nhau theo đúng cấu trúc hình cây của phân cấp HTML. Tính năng này giúp code gọn gàng, dễ quản lý và tránh việc phải viết lặp đi lặp lại các bộ chọn cha.
+- **Ví dụ:**
+``` 
+.navbar {
+    background-color: #333;
+    
+    .nav-item {
+        display: inline-block;
+        
+        a {
+            color: #fff;
+            text-decoration: none;
+        }
+    }
+}
+```
+#### c. Mixins (@mixin và @include)
+Giải thích: Định nghĩa một nhóm các thuộc tính CSS có thể tái sử dụng (giống như một hàm trong lập trình), thậm chí có thể truyền tham số vào. Khi cần dùng lại, chỉ cần gọi @include. Tính năng này cực kỳ mạnh mẽ khi viết các thuộc tính cần tiền tố trình duyệt (vendor prefixes) hoặc tạo flexbox/center group nhanh.
+- **Ví dụ:**
+```
+// Khai báo mixin căn giữa bằng Flexbox
+@mixin flex-center($direction: row) {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: $direction;
+}
 
+// Sử dụng mixin
+.card-wrapper {
+    @include flex-center(column);
+}
+```
+#### d. @extend / Inheritance (Kế thừa)
+Giải thích: Cho phép một bộ chọn chia sẻ hoặc kế thừa lại toàn bộ các thuộc tính CSS của một bộ chọn khác. Giúp giảm thiểu tối đa việc lặp code (DRY - Don't Repeat Yourself) khi các phần tử có thiết kế gần giống nhau.
+- **Ví dụ:**
+```
+// Định nghĩa một class thông báo cơ bản
+.alert-box {
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+// Class lỗi kế thừa lại class thông báo cơ bản và chỉ đổi màu nền
+.alert-danger {
+    @extend .alert-box;
+    background-color: #f8d7da;
+    color: #721c24;
+}
+```
+### 2. Trình duyệt không đọc được file .scss vì:
+- Các trình duyệt web (như Chrome, Edge, Safari, Firefox) từ trước đến nay chỉ được thiết kế để hiểu và biên dịch cú pháp CSS tiêu chuẩn.
+
+- Cú pháp của SCSS (như dấu $, lồng nhau, hàm @mixin...) là các cú pháp mở rộng nâng cao, trình duyệt hoàn toàn không có bộ dịch để đọc hiểu trực tiếp được các file có đuôi .scss.
+### 3. Bước cần làm để chuyển đổi SCSS $\rightarrow$ CSSĐể trình duyệt có thể hiểu được, chúng ta bắt buộc phải trải qua một bước gọi là Biên dịch (Compilation / Transpilation):
+Cài đặt công cụ biên dịch: Lập trình viên sẽ sử dụng một công cụ phần mềm như Sass compiler (hoặc cài extension Live Sass Compiler ngay trên Visual Studio Code).Quá trình biên dịch: Công cụ này sẽ quét file .scss, tự động tính toán các biến, bóc tách cấu trúc lồng nhau, và xuất (compile) ra một file .css truyền thống tương ứng.Liên kết vào HTML: Lập trình viên sẽ dùng thẻ <link> để nhúng file .css đã được biên dịch đó vào file HTML để trình duyệt hiển thị giao diện.
+
+# PHẦN C — PHÂN TÍCH
+
+## Câu C1 — Phân tích trang web thực (VNExpress.net)
+
+### 1. Phân tích sự thay đổi giao diện qua các kích thước màn hình
+
+#### a. Thanh điều hướng (Navigation) thay đổi thế nào?
+- **Desktop (1440px):** Thanh điều hướng hiển thị đầy đủ danh mục chính dạng ngang (Thời sự, Góc nhìn, Thế giới, Kinh doanh, Giải trí...). Có menu "Tất cả danh mục" dạng Dropdown mở rộng khi click.
+- **Tablet (768px):** Menu ngang bị thu gọn lại, chỉ giữ lại một số danh mục quan trọng nhất. Một số danh mục phụ được đẩy vào trong menu ẩn.
+- **Mobile (375px):** Toàn bộ thanh điều hướng ngang biến mất hoàn toàn. Thay vào đó, VNExpress sử dụng nút **Hamburger Menu (Biểu tượng 3 dấu gạch ngang)** ở góc trên. Khi người dùng chạm vào nút này, một danh sách menu dạng dọc (Slide-out menu) mới trượt ra để chọn chuyên mục.
+
+#### b. Lưới nội dung (Content Grid) thay đổi mấy cột?
+- **Desktop (1440px):** Layout chia làm **3 cột** rõ rệt: Cột trái (Tin tiêu điểm, ảnh lớn), Cột giữa (Các tin phụ, danh sách tin mới), Cột phải (Tin xem nhiều, Quảng cáo, Tiện ích).
+- **Tablet (768px):** Giao diện co về còn **2 cột**: Cột phải (Quảng cáo và tin phụ) bị thu hẹp hoặc đẩy xuống, dồn không gian cho cột nội dung chính hiển thị rõ hơn.
+- **Mobile (375px):** Toàn bộ hệ thống lưới chuyển thành **1 cột duy nhất (Single-column Layout)**. Toàn bộ các khối nội dung được xếp chồng lên nhau theo chiều dọc từ trên xuống dưới, giúp người dùng cuộn mượt mà bằng một ngón tay mà không phải vuốt ngang.
+
+#### c. Các phần tử (Elements) bị ẩn trên màn hình Mobile
+Để tối ưu không gian chật hẹp trên di động, VNExpress đã chủ động ẩn đi các phần tử sau:
+- Các banner quảng cáo lớn ở hai bên rìa trang web (Skyscraper ads).
+- Khối "Bình luận nhiều nhất", "Xem nhiều nhất" ở cột phải.
+- Các widget phụ như: Bảng giá vàng, thời tiết, tỷ giá ngoại tệ trực tiếp.
+- Đoạn mô tả ngắn (Sapo) của các bài tin phụ, di động chỉ hiển thị mỗi Tiêu đề ảnh và Tiêu đề chữ để tiết kiệm diện tích.
+
+#### d. Kích thước phông chữ (Font size) có thay đổi không?
+- Cỡ chữ có sự thay đổi rõ rệt để phù hợp với khoảng cách nhìn của mắt người dùng:
+  - **Desktop (1440px):** Tiêu đề bài báo lớn (Headline) sử dụng cỡ chữ lớn (khoảng `32px - 36px`), chữ nội dung khoảng `18px`.
+  - **Mobile (375px):** Tiêu đề bài báo lớn được hạ xuống còn khoảng `24px - 26px`, chữ nội dung bài viết hạ xuống khoảng `16px` để tránh việc tiêu đề quá dài chiếm hết màn hình điện thoại.
+
+---
+
+### 2. Minh chứng ảnh chụp thực tế trong thư mục project
+Các hình ảnh phân tích giao diện và Media Queries tìm thấy từ DevTools của VNExpress đã được lưu trữ đầy đủ trong thư mục dự án theo cấu trúc:
+- `screenshots/mobile.jpg` (Giao diện Mobile 375px)
+- `screenshots/tablet.jpg` (Giao diện Tablet 768px)
+- `screenshots/desktop.jpg` (Giao diện Desktop 1440px)
+- `screenshots/media_1.jpg` (Minh chứng luật Media Query 1)
+- `screenshots/media_2.jpg` (Minh chứng luật Media Query 2)
 
